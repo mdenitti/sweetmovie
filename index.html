@@ -46,7 +46,10 @@
         let dataset = '';
 
         data.Search.forEach(row => {
-        dataset += `${row.Title}<hr>`;
+        dataset += `${row.Title}<br>
+                    ${row.Year} - ${row.Type}<br>
+                    <img src='${row.Poster}' width=300px>
+        <hr>`;
         });
 
         movielist.innerHTML = dataset;
