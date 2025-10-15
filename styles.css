@@ -1,0 +1,337 @@
+/* 🌈 My Little Pony Rainbow Magic Styles 🌈 */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Comic+Neue:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', 'Comic Neue', cursive, sans-serif;
+    background: linear-gradient(135deg, 
+        #FF69B4 0%, 
+        #FFB6C1 12.5%, 
+        #FFA07A 25%, 
+        #FFD700 37.5%, 
+        #90EE90 50%, 
+        #87CEEB 62.5%, 
+        #9370DB 75%, 
+        #DDA0DD 87.5%, 
+        #FF69B4 100%);
+    background-size: 400% 400%;
+    animation: rainbowFlow 15s ease infinite;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes rainbowFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Magical sparkles floating effect */
+body::before {
+    content: '✨ ⭐ 🌟 ✨ ⭐ 🌟 ✨ ⭐ 🌟 ✨ ⭐ 🌟 ✨ ⭐ 🌟';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: sparkleFloat 20s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes sparkleFloat {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Header Section */
+body > div:first-child {
+    background: linear-gradient(45deg, 
+        rgba(255, 105, 180, 0.95), 
+        rgba(138, 43, 226, 0.95), 
+        rgba(75, 0, 130, 0.95));
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 60px rgba(255, 255, 255, 0.3);
+    border-bottom: 8px solid #FFD700;
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    color: #FFFFFF;
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 192, 203, 0.8),
+        0 0 30px rgba(255, 105, 180, 0.8),
+        3px 3px 6px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+    animation: titleBounce 2s ease-in-out infinite;
+    position: relative;
+}
+
+h1::before {
+    content: '🎬 ';
+    animation: spin 3s linear infinite;
+    display: inline-block;
+}
+
+h1::after {
+    content: ' 🌈';
+}
+
+@keyframes titleBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Main Content Section */
+body > div:nth-child(2) {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 0 40px rgba(255, 182, 193, 0.3);
+    border: 5px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    z-index: 10;
+}
+
+body > div:nth-child(2)::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, 
+        #FF69B4, #FFD700, #90EE90, #87CEEB, #9370DB, #FF69B4);
+    background-size: 400% 400%;
+    border-radius: 30px;
+    z-index: -1;
+    animation: rainbowBorder 3s ease infinite;
+}
+
+@keyframes rainbowBorder {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+h3 {
+    color: #BA55D3;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Search Input */
+input[type="text"] {
+    width: 60%;
+    padding: 1.2rem 2rem;
+    font-size: 1.3rem;
+    font-family: 'Fredoka', sans-serif;
+    border: 4px solid #FF69B4;
+    border-radius: 50px;
+    background: linear-gradient(to right, #FFF5FF, #FFE6F0);
+    box-shadow: 
+        inset 0 2px 8px rgba(0, 0, 0, 0.1),
+        0 4px 15px rgba(255, 105, 180, 0.3);
+    transition: all 0.3s ease;
+    margin-right: 1rem;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #9370DB;
+    transform: scale(1.02);
+    box-shadow: 
+        inset 0 2px 8px rgba(0, 0, 0, 0.1),
+        0 6px 25px rgba(147, 112, 219, 0.5);
+}
+
+input[type="text"]::placeholder {
+    color: #DDA0DD;
+}
+
+/* Buttons */
+button {
+    padding: 1.2rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #FF69B4, #9370DB);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 
+        0 8px 20px rgba(255, 105, 180, 0.4),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 12px 30px rgba(147, 112, 219, 0.6),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #9370DB, #FF69B4);
+}
+
+button:active {
+    transform: translateY(0px) scale(0.98);
+}
+
+/* Movie List Container */
+#movielist {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Individual Movie Items */
+#movielist > * {
+    background: linear-gradient(135deg, 
+        rgba(255, 240, 255, 0.9), 
+        rgba(255, 228, 255, 0.9));
+    padding: 2rem;
+    border-radius: 20px;
+    border: 4px solid transparent;
+    border-image: linear-gradient(45deg, #FF69B4, #FFD700, #90EE90, #87CEEB, #9370DB) 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+#movielist > *:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 20px 50px rgba(147, 112, 219, 0.4);
+}
+
+#movielist img {
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+#movielist img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+#movielist hr {
+    display: none;
+}
+
+/* Footer */
+body > div:last-child {
+    background: linear-gradient(45deg, 
+        rgba(138, 43, 226, 0.95), 
+        rgba(75, 0, 130, 0.95));
+    padding: 2rem;
+    text-align: center;
+    margin-top: 4rem;
+    border-top: 8px solid #FFD700;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+body > div:last-child p {
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+body > div:last-child p::before {
+    content: '☕ 🍩 ';
+}
+
+/* Cute pony clouds floating */
+body::after {
+    content: '☁️ 🦄 ☁️ 🌈 ☁️ 🦄 ☁️ 🌈 ☁️';
+    position: fixed;
+    bottom: 20%;
+    left: 0;
+    width: 100%;
+    font-size: 2.5rem;
+    opacity: 0.4;
+    animation: cloudFloat 25s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes cloudFloat {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Rainbow text effect for movie titles */
+#movielist br:first-of-type + * {
+    background: linear-gradient(to right, 
+        #FF69B4, #FFD700, #90EE90, #87CEEB, #9370DB);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.5rem;
+    }
+    
+    input[type="text"] {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    #movielist {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Extra magical touches */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+button, input[type="text"] {
+    animation: float 3s ease-in-out infinite;
+}
