@@ -16,6 +16,7 @@
         <h3>Search you movie now for free and get details</h3>
         <input type="text" name="search" id="search">
         <button onclick="getMovie()">Search</button>
+        <div id="movielist"></div>
     </div>
 
     <!-- footer -->
@@ -32,10 +33,23 @@
         // console.log(urlApi);
 
         fetch(urlApi).then(res => res.json()).then(
-            data => console.log(data)
+            data => showMovie(data)
         ).catch();
 
         // clear the input field
         document.getElementById('search').value = ''; 
+    }
+
+    function showMovie(data) {
+        console.log(data);
+        movielist = document.getElementById('movielist');
+        let dataset = '';
+
+        data.Search.forEach(row => {
+        dataset += `${row.Title}<hr>`;
+        });
+
+        movielist.innerHTML = dataset;
+
     }
 </script>
