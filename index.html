@@ -15,6 +15,7 @@
     <div>
         <h3>Search you movie now for free and get details</h3>
         <input type="text" name="search" id="search">
+        <button onclick="getMovie()">Search</button>
     </div>
 
     <!-- footer -->
@@ -23,3 +24,9 @@
     </div>
 </body>
 </html>
+<script>
+    function getMovie() {
+        let movie = document.getElementById('search').value;
+        console.log(movie);
+    }
+</script>
