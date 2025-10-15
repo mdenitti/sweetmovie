@@ -48,12 +48,18 @@
         data.Search.forEach(row => {
         dataset += `${row.Title}<br>
                     ${row.Year} - ${row.Type}<br>
-                    ${row.imdbID}<br>
+                    <button onClick="getDetails('${row.imdbID}')">Details</button>
                     <img src='${row.Poster}' width=300px>
         <hr>`;
         });
-
         movielist.innerHTML = dataset;
+    }
 
+    function getDetails (id) {
+        console.log(id);
+        let url = "http://www.omdbapi.com/?apikey=d10619f6&i="+id;
+        fetch(url).then(res => res.json()).then(
+            data => console.log(data)
+        ).catch();
     }
 </script>
